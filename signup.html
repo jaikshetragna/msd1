@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Sign Up</h1>
+    <form id="signupForm">
+      <label>Full Name</label>
+      <input type="text" name="fullname" placeholder="Enter your full name" required />
+
+      <label>Email (Gmail only)</label>
+      <input type="email" name="email" placeholder="@gmail.com" pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" required />
+
+      <label>Phone Number (10 digits)</label>
+      <input type="tel" name="phone" placeholder="Enter 10 digit phone number" pattern="\d{10}" required />
+
+      <label>I am a</label>
+      <select name="affiliation" required>
+        <option value="">Select your affiliation</option>
+        <option value="buyer">Buyer</option>
+        <option value="seller">Seller</option>
+        <option value="reviewer">Reviewer</option>
+      </select>
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password" required />
+
+      <button type="submit">Create Account</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      const pwd = this.password.value;
+      const confirmPwd = this.confirm_password.value;
+      if (pwd !== confirmPwd) {
+        alert("Passwords do not match!");
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
